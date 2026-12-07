@@ -44,7 +44,7 @@ freqfamfam <- lm(Frequency ~ meanFamiliarity * FamilySize, dataset)
 summary(freqfamfam)
 
 #freq = 2.438 + (0.42998 * familiarity) + (1.05171 * famsize) - (0.03054 * famsize * famity)
-y = 2.438 + (0.42998 * familiarity) + (1.05171 * famsize) - (0.03054 * famsize * famity)
+#y = 2.438 + (0.42998 * familiarity) + (1.05171 * famsize) - (0.03054 * famsize * famity)
 
 
 ggplot(dataset, 
