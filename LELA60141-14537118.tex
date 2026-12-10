@@ -1,0 +1,113 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{graphicx}
+\graphicspath{ {C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R} }
+\usepackage{float}
+\usepackage{caption}
+\setmainfont{Times New Roman}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{pgfplotstable}
+% recommended:
+%\usepackage{booktabs}
+%\usepackage{array}
+%\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{booktabs}
+\captionsetup[table]{labelfont=bf}
+\title {Research Report}
+\author {SALC\_LELA60141\_14537118}
+\date {December 13, 2026}
+\begin {document}
+
+
+\maketitle
+
+%\tableofcontents
+
+
+\section {Demographics} 
+ This research paper reports on an analysis of the l2rate.Rda dataset. The dataset includes articulation rates (AR) of L2 speakers of English, the Type of Task they performed (TT), Length of Residence in the UK (LoR), their sex and age. This report will focus on how articulation rates of speakers were affected by the LoR and TT. The TT were reading (READ), picture description (PIC) and conversation (CONV). Mean age of participants was 38 and length of residence was 10.1 years as shown in {Table 1}. There were 48 speakers, 19 (39.6\%) of whom were female and 29 (60.4\%) were male.   
+ \begin{table}[htbp]
+ 	
+ 	\vspace{0.1cm}
+ 	\renewcommand{\arraystretch}{1.5}
+ 	\setlength{\tabcolsep}{20pt}
+ 	\pgfplotstabletypeset[col sep=comma, string type, every head row/.style={
+ 		before row=\toprule,
+ 		after row=\midrule
+ 	},
+ 	every last row/.style={
+ 		after row=\bottomrule
+ 	}]{"demographicdata.csv"}
+ 	\centering
+ 	\caption{Summary statistics of speaker demographics}
+ 	\label{tab:demographics}
+ \end{table}
+ \section {Articulation Rate} 
+ \vspace{0.0cm}
+ AR refers to the amount of syllables produced per second exclusive of pauses. The mean rate was 4.564 syllables per second and the Standard Deviation (SD) was 0.526  (Table 2). 
+ 
+ 
+ 
+ \vspace{0.0cm}
+  
+ \begin{table}[htbp]
+ 	
+ 	\vspace{0.1cm}
+ 	\renewcommand{\arraystretch}{1.5}
+ 	\setlength{\tabcolsep}{20pt}
+ 	\pgfplotstabletypeset[col sep=comma, string type, every head row/.style={
+ 		before row=\toprule,
+ 		after row=\midrule
+ 	},
+ 	every last row/.style={
+ 		after row=\bottomrule
+ 	}]{"artic-table.csv"}
+ 	\centering
+ 	\caption{Descriptive statistics of articulation rates}
+ 	\label{tab:articratedata}
+ \end{table}
+ \vspace{1.5cm}
+ \section {Length of Residence and Task Type relation to Articulation Rate} 
+ A graph visualising the relation of LoR and TT to AR can be seen in Figure 1.
+ 
+ \begin{figure}[H]
+ 	\centering
+ 	\includegraphics[height=8.8cm,
+ 	keepaspectratio]
+ 	{art rate - years}
+ 	
+ 	
+ 	
+ 	\captionsetup{
+ 		justification=raggedright,
+ 		singlelinecheck=false
+ 	}
+ 	\caption{Articulation Rate Based on the Length of Residence and Task Type}
+ 	\label{fig:benchmark}
+ \end{figure}
+ 
+ \section {Regression Model} 
+ A regression model was fitted to examine the effects of TT and LoR. The model shows reliable effect of ?. articrate = 3.619121 + years * 0.062803 + READ * 0.557833 + CONV * 0.372667 
+ For each year of residence the AR increases by 0.062803. READ tasks AR is 0.557833 higher than PIC. CONV tasks AR is 0.372667 higher than PIC. 
+ 
+  \begin{table}[htbp]
+ 	
+ 	\vspace{0.1cm}
+ 	\renewcommand{\arraystretch}{1.5}
+ 	\setlength{\tabcolsep}{20pt}
+ 	\pgfplotstabletypeset[col sep=comma, string type, every head row/.style={
+ 		before row=\toprule,
+ 		after row=\midrule
+ 	},
+ 	every last row/.style={
+ 		after row=\bottomrule
+ 	}]{"regr-model-table.csv"}
+ 	\centering
+ 	\caption{Values of a Fitted Regression Model}
+ 	\label{tab:regression}
+ \end{table}
+ 
+\end {document}

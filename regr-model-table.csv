@@ -1,0 +1,5 @@
+Predictor,Estimate,Std. Error,t value,Pr(>|t|)
+Intercept,3.6191,0.0663,54.5832,0
+Length of Residence,0.0628,0.0047,13.246,0
+Task READ,0.3727,0.0648,5.7474,5e-8
+Task CONV,0.5578,0.0648,8.603,0

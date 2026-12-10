@@ -11,35 +11,60 @@ demographics <- l2rate %>%
 
 summary(demographics)
 
+demographic_table <- tibble(
+  Variable = c("age", "years_uk"),
+  
+  Mean = c(mean(demographics$age),
+           mean(demographics$years_uk)),
+  
+  SD = c(sd(demographics$age),
+         sd(demographics$years_uk)),
+  
+  Median = c(round(median(demographics$age), 3),
+             round(median(demographics$years_uk), 3)),
+  
+  Min = c(min(demographics$age),
+          min(demographics$years_uk)),
+  
+  Max = c(max(demographics$age),
+          max(demographics$years_uk))
+)
+demographic_table<-demographic_table %>%
+  select(Variable, Mean, Median, SD, Min, Max)
 
-#AGE
-age_data <- summary(demographics$age)
+demographic_export<-demographic_table %>%  
+  mutate(SD = round(demographic_table$SD, 3),
+         Mean = round(demographic_table$Mean, 3))
 
-#YEARS
-years_data <- summary(demographics$years_uk)
-
-
-
+demographic_export$Variable <- c("Age", "Length of Residence")
+demographic_export
+library(writexl)
+write_csv(demographic_export, "C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R/demographicdata.csv")
 #SEX: sex_data <- summary(demographics$sex) doesnt work, only counts
   #F
 female_only <- demographics%>%
   filter(sex == "F")
 
-female_count <- count(female_only)
+female_count <- count(female_only)$n
 
   #M
 male_only <- demographics%>%
   filter(sex == "M") 
 
-male_count <- count(male_only)
+male_count <- count(male_only)$n
 
 
   #TOTAL
 total <- male_count + female_count
 
-percentages <- c("male percentage =", (male_count/total)*100, "female percentage =", (female_count/total)*100) 
-
-print(percentages)
+percentages <- 
+  tibble("total" = total,
+         "female n" = female_count,
+         "male n" = male_count,
+         "female percentage" =  round((female_count/total*100), 2),
+         "male percentage" = round(male_count/total*100, 2)
+          )          
+percentages
 
 #plotting fo rfun
 
@@ -54,10 +79,26 @@ ggplot (demographics,
 
 #2. Extract descriptive statistics about articulation rate.
 
-articulation <- summary(l2rate$artic_rate)
-articulation <- articulation$
-art <- summary(l2rate)
-#is this enough?
+artic_stat <- l2rate %>%
+  as_tibble()%>%
+  select (speaker, artic_rate)
+
+artic_stat <- tibble(
+  Variable = c("artic_rate"),
+  
+  Mean = round(mean(l2rate$artic_rate), 3),
+  
+  Median = round(median(l2rate$artic_rate), 3),
+           
+  SD = round(sd(l2rate$artic_rate),3),
+
+  Min = round(min(l2rate$artic_rate), 3),
+  
+  Max = round(max(l2rate$artic_rate), 3)
+)
+artic_stat
+artic_stat$Variable <- c("Articulation Rate")
+write_csv(artic_stat, "C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R/artic-table.csv")
 
 
 #3. Visualise articulation rate, depending on length of residence and task.
@@ -65,9 +106,18 @@ art <- summary(l2rate)
 #PLOTTING:
   #ARTIC ¬ YEARS
 ggplot(l2rate,
-  aes(y = artic_rate, x = years_uk, colour = task))+
+  aes(y = artic_rate , x = years_uk, colour = task))+
   geom_point() +
-  geom_smooth(method="lm")
+  geom_smooth(method="lm")+
+  labs(x = "Length of Residence", y ="Articulation Rate")
+
+
+
+ggplot(l2rate,
+      aes(y = artic_rate, x = years_uk))+
+      geom_point()+
+      geom_smooth(method="lm")
+
 
   #ARTIC ¬ AGE
 ggplot(l2rate,
@@ -85,12 +135,24 @@ ggplot(l2rate,
 #4. Build a regression model predicting articulation rate, depending on length of residence and task, both
   #as main predictors. Provide a model summary table. Which predictors affect articulation rate and how?
 #build model where artic_rate = years + task?
+#RELEVEL TO MAKE IT MORE READABLE
 copy <- l2rate
-copy$task <- relevel(copy$task, ref = "PIC") 
-years_task = lm(artic_rate ~ years_uk + task, data = copy)
-summary(years_task)
+copy$task <- relevel(copy$task, ref = "PIC")
 
-#
+#BUILD THE MODEL
+reg.model = lm(artic_rate ~ years_uk + task, data = copy)
+summary(reg.model)
+reg.data <- summary(reg.model)$coefficients %>%
+  as_tibble(rownames = "Predictor")
+  
+
+reg.data$Predictor <- c("Intercept", "Length of Residence", "Task READ", "Task CONV")
+reg.data$Estimate <- round(reg.data$Estimate, 4)
+reg.data$`Std. Error` <- round(reg.data$`Std. Error`, 4)
+reg.data$`t value` <- round(reg.data$`t value`, 4)
+reg.data$`Pr(>|t|)` <- round(reg.data$`Pr(>|t|)`, 10)
+reg.data
+write_csv(reg.data, "C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R/regr-model-table.csv")
 #articrate = 3.619121 + years * 0.062803 + READ * 0.557833 + CONV * 0.372667 
 #for each year of residence the artic rate goes up 0.062803
 #READ tasks have artic rate 0.557833 higher than PIC
@@ -106,55 +168,45 @@ summary(years_task)
   #confirm there is an interaction? If you think there is an interaction, retain it in the model and use this
   #model in steps 6 and 7. Otherwise, revert to the simpler model without an interaction.
 
-fit1 <- lm( artic_rate ~ years_uk + task + years_uk*task, data = copy)
+interaction.model <- lm( artic_rate ~ years_uk + task + years_uk*task, data = copy)
 
-summary(fit1)
+summary(interaction.model)
 
-
-#years_uk           0.068655   0.007667   8.954 2.07e-15 ***
-#taskREAD           0.901837   0.125154   7.206 3.42e-11 ***
-#taskCONV           0.206027   0.125154   1.646  0.10200    
+#Estimate Std. Error t value Pr(>|t|)    
+#(Intercept)        3.559999   0.088497  40.227  < 2e-16 ***
+#  years_uk           0.068655   0.007667   8.954 2.07e-15 ***
+#  taskREAD           0.901837   0.125154   7.206 3.42e-11 ***
+#  taskCONV           0.206027   0.125154   1.646  0.10200    
 #years_uk:taskREAD -0.034053   0.010843  -3.141  0.00206 ** 
-#years_uk:taskCONV  0.016496   0.010843   1.521  0.13047
+#  years_uk:taskCONV  0.016496   0.010843   1.521  0.13047 
 
+summary(reg.model)
+#Coefficients:
+#  Estimate Std. Error t value Pr(>|t|)    
+#(Intercept) 3.619121   0.066305  54.583  < 2e-16 ***
+#  years_uk    0.062803   0.004741  13.246  < 2e-16 ***
+#  taskREAD    0.557833   0.064841   8.603 1.42e-14 ***
+#  taskCONV    0.372667   0.064841   5.747 5.44e-08 ***
 
+  
+  
 #there is unreliable effect between residence and task, p values too high
-low <-
-lower <-  copy %>%
-  as_tibble()%>%
-  select( copy$years_uk)%>%
-  mutate(exp(copy$years_uk - 1.96 * copy$years_uk))
-upper$years_uk <- exp(copy$years_uk + 1.96 * copy$years_uk)
 
-nd$expected <- exp(p$fit)
-nd$lower    <- exp(p$fit - 1.96 * p$se.fit)
-nd$upper    <- exp(p$fit + 1.96 * p$se.fit)
+qqnorm(resid(reg.model))
+qqline(resid(reg.model))
 
-plot(copy$years_uk, copy$artic_rate, type = "n",                 # empty plot
-     ylim = c(0, 100),
-     xlab = "Year", ylab = "Relative frequency (per 10,000 words)")
+plot(fitted(reg.model),resid(reg.model))
 
-to_colour <- "#D62920"
-bare_colour <- "#147BD6"
+qqnorm(resid(interaction.model))
+qqline(resid(interaction.model))
 
-line_to <- "#D62920"
-line_bare <- "#147BD6"
-polygon(c(copy$years_uk, rev(lower$years_uk)), c(to$lower, rev(to$upper)),
-        col = alpha(to_colour, 0.3), border = NA)          # 95% CI band, help to
-polygon(c(bare$Year, rev(bare$Year)), c(bare$lower, rev(bare$upper)),
-        col = alpha(bare_colour, 0.3), border = NA)    # 95% CI band, help do
+plot(fitted(interaction.model),resid(interaction.model))
 
-lines(to$Year, to$expected, col = line_to, lwd = 2)
-lines(bare$Year, bare$expected, col = line_bare, lwd = 2, lty = 2)
+#assumptions met
+
+#Provide a conclusion that addresses the main research question: How does articulation rate vary
+#depending on length of residence and task?
 
 
 
-freq_long$relfreq <- freq_long$n / freq_long$N * C    # observed frequency per 10,000 words, per text and type
-
-points(freq_long$Year[freq_long$Type == "TO"], freq_long$relfreq[freq_long$Type == "TO"],
-       cex = sqrt(freq_long$n[freq_long$Type == "TO"]),     # point area proportional to number of hits
-       pch = 16, col = alpha(to_colour, 0.4))                   # help to: red
-points(freq_long$Year[freq_long$Type == "BARE"], freq_long$relfreq[freq_long$Type == "BARE"],
-       cex = sqrt(freq_long$n[freq_long$Type == "BARE"]),
-       pch = 16, col = alpha(bare_colour, 0.4))             # help do: green
 
