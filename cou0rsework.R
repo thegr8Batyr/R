@@ -252,11 +252,22 @@ summary(reg.model)
   
 #there is unreliable effect between residence and task, p values too high
 
-qqnorm(resid(reg.model))
-qqline(resid(reg.model))
+qqnorm(resid(interaction.model),
+       main = "Normal Q-Q plot of residuals",
+       xlab = "Theoretical quantiles",
+       ylab = "Residual quantiles")
 
-plot(fitted(reg.model),resid(reg.model))
+qqline(resid(interaction.model))
 
+plot(fitted(reg.model),resid(reg.model),
+     xlab = "Fitted",
+     ylab = "Residuals")
+plot(fitted(interaction.model),
+     resid(interaction.model),
+     xlab = "Fitted values",
+     ylab = "Residuals")
+
+abline(h = 0, col = "red", lty = 2)
 qqnorm(resid(interaction.model))
 qqline(resid(interaction.model))
 

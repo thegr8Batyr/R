@@ -47,7 +47,7 @@
  \end{table}
  \section {Articulation Rate} 
  \vspace{0.0cm}
- AR refers to the amount of syllables produced per second exclusive of pauses. The mean rate was 4.564 syllables per second and the Standard Deviation (SD) was 0.526  (Table 2). 
+ AR refers to the amount of syllables produced per second exclusive of pauses. In this sample the mean rate was 4.564 syllables per second and the Standard Deviation (SD) was 0.526  (Table 2). 
  
  
  
@@ -77,7 +77,7 @@
  
  
  \section {Length of Residence and Task Type relation to Articulation Rate} 
- A graph visualising the relation of LoR and TT to AR can be seen in Figure 1.
+ A graph visualising the relation of LoR and TT to AR can be seen in Figure 1. A positive relation between LoR and AR can be seen. TT may have an effect on AR as PIC tasks show the lowest AR values. For CONV tasks the increase in AR is higher than READ and PIC. READ tasks also show AR increase as the LoR increases yet the slope is shallower. The visual representation suggests interaction between TT and LoR. 
  
  \begin{figure}[H]
  	\centering
@@ -117,7 +117,8 @@
  
  
  \section{Regression Model with Interaction}
- An interaction between the predictors was added to examine whether the effect of LoR on AR differs across tasks. The model explains 69.3\% of the variance in AR which is 7.8\% higher than the model without interaction.
+ An interaction between the predictors was added to examine if the effect of LoR on AR differs across tasks. The previous model assumed that the effect of LoR was identical across all three tasks. The interaction model allows each task to have a different slope allowing to test for different effects. 
+ \newline As shown in Table 4, the intercept and coefficients of the interaction model are different from the non-interaction. The baseline AR is 3.560 syllables per second for PIC at zero years of residence. For PIC, each additional year of residence is associated with an increase in AR of 0.069. At zero years of residence, READ has a significantly higher (0.902) predicted AR than PIC. Articulation rate difference is not significant between picture description and conversation when the length of residence is 0. Also, the interaction between Length of residence and conversation compared to picture description is not statistically significant (p = 0.130). However, the interaction between Length of Residence and reading task is weaker (-0.034) than the reference picture description task and is statistically significant (p = 0.002).
  
    \begin{table}[H]
  	
@@ -132,7 +133,46 @@
  		before row=\toprule,
  		after row =\bottomrule
  	}]{"int-model-table.csv"}
- 	\caption{Summary of the linear regression model with interaction predicting articulation rate from length of residence and task type. The reference category is PIC.}
+ 	\caption{Summary of the linear regression model with interaction between the predictors predicting articulation rate from length of residence and task type. The reference category is PIC.}
  	\label{tab:interaction}
  \end{table}
+  Although there are some statistically insignificant differences, the overall model explains 69.3\% of the variance in AR which is 7.8\% higher than the model without interaction. To compare the models Analysis of Variance Table (ANOVA) was performed. The inclusion of interaction significantly improved model fit (F = 11.303, p < 0.001). Hence, the interaction model was retained. 
+ 
+ \section{Evaluation}
+ 
+ 
+  \begin{figure}[H]
+ 	\centering
+ 	\includegraphics[height=9.5cm,
+ 	keepaspectratio]
+ 	{QQplot}
+ 	
+ 	
+ 	
+ 	\captionsetup{
+ 		justification=raggedright,
+ 		singlelinecheck=false
+ 	}
+ 	\caption{Normal Q-Q plot of residuals}
+ 	\label{fig:QQPlot}
+ \end{figure}
+ 
+ 
+ \begin{figure}[H]
+ 	\centering
+ 	\includegraphics[height=9.5cm,
+ 	keepaspectratio]
+ 	{homosced}
+ 	
+ 	
+ 	
+ 	\captionsetup{
+ 		justification=raggedright,
+ 		singlelinecheck=false
+ 	}
+ 	\caption{Residuals Over Fitted Plot}
+ 	\label{fig:Residuals Over Fitted}
+ \end{figure}
+ 
+ 
 \end {document}

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.11.25)  10 DEC 2026 22:02
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.11.25)  11 DEC 2026 12:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -785,11 +785,11 @@ Overfull \hbox (6.7091pt too wide) in paragraph at lines 67--69
  [][] 
  []
 
-File: art rate - years.png Graphic file (type bmp)
-<art rate - years.png>
 [1
 
 ]
+File: art rate - years.png Graphic file (type bmp)
+<art rate - years.png>
 PGFPlots: reading {"regr-model-table.csv"}
 
 Overfull \hbox (2.35558pt too wide) in paragraph at lines 113--114
@@ -799,23 +799,38 @@ Overfull \hbox (2.35558pt too wide) in paragraph at lines 113--114
 [2]
 PGFPlots: reading {"int-model-table.csv"}
 
-Overfull \hbox (17.36143pt too wide) in paragraph at lines 134--135
+Overfull \hbox (17.36143pt too wide) in paragraph at lines 135--136
 [][] 
  []
 
-[3] (LELA60141-14537118.aux)
+[3]
+File: QQplot.png Graphic file (type bmp)
+<QQplot.png>
+
+Overfull \hbox (25.39963pt too wide) in paragraph at lines 146--149
+ [][] 
+ []
+
+File: homosced.png Graphic file (type bmp)
+<homosced.png>
+
+Overfull \hbox (25.39963pt too wide) in paragraph at lines 163--166
+ [][] 
+ []
+
+[4] [5] (LELA60141-14537118.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 27373 strings out of 402987
- 731123 string characters out of 5452870
- 1303998 words of memory out of 5000000
- 55687 multiletter control sequences out of 15000+600000
+ 27411 strings out of 402987
+ 731758 string characters out of 5452870
+ 1308998 words of memory out of 5000000
+ 55725 multiletter control sequences out of 15000+600000
  632671 words of font info for 79 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 114i,9n,132p,866b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 114i,9n,132p,1021b,479s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on LELA60141-14537118.pdf (3 pages).
+Output written on LELA60141-14537118.pdf (5 pages).
