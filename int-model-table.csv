@@ -1,0 +1,8 @@
+Predictor,Estimate,Std. Error,t value,p value
+Intercept,3.56,0.088,40.227,<0.001
+Length of Residence,0.069,0.008,8.954,<0.001
+Task CONV,0.206,0.125,1.646,0.102
+Task READ,0.902,0.125,7.206,<0.001
+LoR-CONV Interaction,0.016,0.011,1.521,0.13
+LoR-READ Interaction,-0.034,0.011,-3.141,0.002
+R²,0.693,-,-,-

@@ -15,7 +15,7 @@
 %\usepackage{colortbl}
 \usepackage{caption}
 \usepackage{booktabs}
-\captionsetup[table]{labelfont=bf}
+\captionsetup{labelfont=bf, labelsep=period}
 \title {Research Report}
 \author {SALC\_LELA60141\_14537118}
 \date {December 13, 2026}
@@ -70,6 +70,12 @@
  	\label{tab:articratedata}
  \end{table}
  \vspace{1.5cm}
+ 
+ 
+ 
+ 
+ 
+ 
  \section {Length of Residence and Task Type relation to Articulation Rate} 
  A graph visualising the relation of LoR and TT to AR can be seen in Figure 1.
  
@@ -85,15 +91,14 @@
  		justification=raggedright,
  		singlelinecheck=false
  	}
- 	\caption{Articulation Rate Based on the Length of Residence and Task Type}
+ 	\caption{Articulation Rate based on the Length of Residence and Task Type}
  	\label{fig:benchmark}
  \end{figure}
  
  \section {Regression Model} 
- A regression model was fitted to examine the effects of TT and LoR. The model shows reliable effect of ?. articrate = 3.619121 + years * 0.062803 + READ * 0.557833 + CONV * 0.372667 
- For each year of residence the AR increases by 0.062803. READ tasks AR is 0.557833 higher than PIC. CONV tasks AR is 0.372667 higher than PIC. 
+ A regression model was fitted to examine the effects of TT and LoR. The model shows statistically significant effect of both LoR and TT on AR (p < 0.001). Baseline AR is 3.619 syllables per second when the TT is PIC and LoR equals 0. It should be noted that the lowest entry for LoR is 0.8 years, thus 0 LoR is a theoretical baseline and no observations for it are recorded. For each additional year of residence the AR increases by 0.063. For CONV and READ TT the AR is increased by 0.373 and 0.558 respectively. According to the model, if someone would describe a picture and have not lived in the UK they would produce 3.619 syllables per second. If the task were to converse with the interviewer or to read a short passage aloud the production rate would become 3.992 and 4.177 syllables per second respectively. Length of Residence is associated with increase in articulation rate by 0.063 syllables per second per year. The model explains 64.3\% of the variance in AR.
  
-  \begin{table}[htbp]
+  \begin{table}[H]
  	
  	\vspace{0.1cm}
  	\renewcommand{\arraystretch}{1.5}
@@ -103,11 +108,31 @@
  		after row=\midrule
  	},
  	every last row/.style={
- 		after row=\bottomrule
+ 		before row=\toprule,
+ 		after row =\bottomrule
  	}]{"regr-model-table.csv"}
- 	\centering
- 	\caption{Values of a Fitted Regression Model}
+ 	\caption{Summary of the linear regression model predicting articulation rate from length of residence and task type. The reference category is PIC.}
  	\label{tab:regression}
  \end{table}
  
+ 
+ \section{Regression Model with Interaction}
+ An interaction between the predictors was added to examine whether the effect of LoR on AR differs across tasks. The model explains 69.3\% of the variance in AR which is 7.8\% higher than the model without interaction.
+ 
+   \begin{table}[H]
+ 	
+ 	\vspace{0.1cm}
+ 	\renewcommand{\arraystretch}{1.5}
+ 	\setlength{\tabcolsep}{20pt}
+ 	\pgfplotstabletypeset[col sep=comma, string type, every head row/.style={
+ 		before row=\toprule,
+ 		after row=\midrule
+ 	},
+ 	every last row/.style={
+ 		before row=\toprule,
+ 		after row =\bottomrule
+ 	}]{"int-model-table.csv"}
+ 	\caption{Summary of the linear regression model with interaction predicting articulation rate from length of residence and task type. The reference category is PIC.}
+ 	\label{tab:interaction}
+ \end{table}
 \end {document}

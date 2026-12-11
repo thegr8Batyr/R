@@ -145,12 +145,31 @@ summary(reg.model)
 reg.data <- summary(reg.model)$coefficients %>%
   as_tibble(rownames = "Predictor")
   
-
-reg.data$Predictor <- c("Intercept", "Length of Residence", "Task READ", "Task CONV")
-reg.data$Estimate <- round(reg.data$Estimate, 4)
-reg.data$`Std. Error` <- round(reg.data$`Std. Error`, 4)
-reg.data$`t value` <- round(reg.data$`t value`, 4)
-reg.data$`Pr(>|t|)` <- round(reg.data$`Pr(>|t|)`, 10)
+r_sq <- summary(reg.model)$r.squared
+r_sq
+reg.data$Predictor <- c("Intercept", "Length of Residence", "Task CONV", "Task READ")
+reg.data$Estimate <- round(reg.data$Estimate, 3)
+reg.data$`Std. Error` <- round(reg.data$`Std. Error`, 3)
+reg.data$`t value` <- round(reg.data$`t value`, 3)
+reg.data <- reg.data%>%
+  add_row(
+    Predictor = "R²",
+    Estimate = round(r_sq, 3)
+  )
+reg.data <- reg.data %>%
+  rename("p value" = `Pr(>|t|)`)
+for (i in 1:nrow(reg.data)) {
+  if (as.numeric(reg.data$`p value`[i]) <= 0.001) {reg.data$`p value`[i] = "<0.001"}
+}
+for (i in 1:nrow(reg.data)) {
+  if (is.na(reg.data$`Std. Error`[i])) {reg.data$`Std. Error`[i] = "-"}
+}
+for (i in 1:nrow(reg.data)) {
+  if (is.na(reg.data$`t value`[i])) {reg.data$`t value`[i] = "-"}
+}
+for (i in 1:nrow(reg.data)) {
+  if (is.na(reg.data$`p value`[i])) {reg.data$`p value`[i] = "-"}
+}
 reg.data
 write_csv(reg.data, "C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R/regr-model-table.csv")
 #articrate = 3.619121 + years * 0.062803 + READ * 0.557833 + CONV * 0.372667 
@@ -172,6 +191,47 @@ interaction.model <- lm( artic_rate ~ years_uk + task + years_uk*task, data = co
 
 summary(interaction.model)
 
+int.data <- summary(interaction.model)$coefficients %>%
+  as_tibble(rownames = "Predictor")
+
+r_sq_int <- summary(interaction.model)$r.squared
+r_sq_int
+
+int.data$Predictor <- c("Intercept", "Length of Residence", "Task CONV", "Task READ", "LoR-CONV Interaction", "LoR-READ Interaction")
+int.data$Estimate <- round(int.data$Estimate, 3)
+int.data$`Std. Error` <- round(int.data$`Std. Error`, 3)
+int.data$`t value` <- round(int.data$`t value`, 3)
+int.data <- int.data%>%
+  add_row(
+    Predictor = "R²",
+    Estimate = round(r_sq_int, 3)
+  )
+int.data <- int.data %>%
+  rename("p value" = `Pr(>|t|)`)
+for (i in 1:nrow(int.data)) {
+  
+  value <- suppressWarnings(as.numeric(int.data$`p value`[i]))
+  
+  if (!is.na(value)) {
+    
+    if (value < 0.001) {
+      int.data$`p value`[i] <- "<0.001"
+    } else {
+      int.data$`p value`[i] <- round(value, 3)
+    }
+  }
+}
+for (i in 1:nrow(int.data)) {
+  if (is.na(int.data$`Std. Error`[i])) {int.data$`Std. Error`[i] = "-"}
+}
+for (i in 1:nrow(int.data)) {
+  if (is.na(int.data$`t value`[i])) {int.data$`t value`[i] = "-"}
+}
+for (i in 1:nrow(int.data)) {
+  if (is.na(int.data$`p value`[i])) {int.data$`p value`[i] = "-"}
+}
+int.data
+write_csv(int.data, "C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R/int-model-table.csv")
 #Estimate Std. Error t value Pr(>|t|)    
 #(Intercept)        3.559999   0.088497  40.227  < 2e-16 ***
 #  years_uk           0.068655   0.007667   8.954 2.07e-15 ***
