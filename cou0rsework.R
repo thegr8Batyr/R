@@ -232,25 +232,35 @@ for (i in 1:nrow(int.data)) {
 }
 int.data
 write_csv(int.data, "C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R/int-model-table.csv")
-#Estimate Std. Error t value Pr(>|t|)    
-#(Intercept)        3.559999   0.088497  40.227  < 2e-16 ***
-#  years_uk           0.068655   0.007667   8.954 2.07e-15 ***
-#  taskREAD           0.901837   0.125154   7.206 3.42e-11 ***
-#  taskCONV           0.206027   0.125154   1.646  0.10200    
-#years_uk:taskREAD -0.034053   0.010843  -3.141  0.00206 ** 
-#  years_uk:taskCONV  0.016496   0.010843   1.521  0.13047 
+#                    Estimate    Std. Error t value   Pr(>|t|)    
+#(Intercept)          3.559999   0.088497   40.227  < 2e-16 ***
+#  years_uk           0.068655   0.007667   8.954     2.07e-15 ***
+#  taskREAD           0.901837   0.125154   7.206     3.42e-11 ***
+#  taskCONV           0.206027   0.125154   1.646     0.10200    
+#years_uk:taskREAD   -0.034053   0.010843  -3.141     0.00206 ** 
+#  years_uk:taskCONV  0.016496   0.010843   1.521     0.13047 
 
 summary(reg.model)
 #Coefficients:
-#  Estimate Std. Error t value Pr(>|t|)    
-#(Intercept) 3.619121   0.066305  54.583  < 2e-16 ***
-#  years_uk    0.062803   0.004741  13.246  < 2e-16 ***
-#  taskREAD    0.557833   0.064841   8.603 1.42e-14 ***
-#  taskCONV    0.372667   0.064841   5.747 5.44e-08 ***
+#              Estimate   Std. Error t value   Pr(>|t|)    
+#(Intercept)   3.619121   0.066305   54.583  < 2e-16 ***
+#  years_uk    0.062803   0.004741   13.246  < 2e-16 ***
+#  taskREAD    0.557833   0.064841   8.603     1.42e-14 ***
+#  taskCONV    0.372667   0.064841   5.747     5.44e-08 ***
 
-  
-  
 #there is unreliable effect between residence and task, p values too high
+
+
+anova(reg.model, interaction.model)
+
+#Model 1: artic_rate ~ years_uk + task
+#Model 2: artic_rate ~ years_uk + task + years_uk * task
+#Res.Df    RSS    Df   Sum of Sq   F       Pr(>F)    
+#1    140 14.127                                  
+#2    138 12.138  2    1.9884    11.303   2.845e-05 ***
+  
+  
+
 
 qqnorm(resid(interaction.model),
        main = "Normal Q-Q plot of residuals",
@@ -259,25 +269,47 @@ qqnorm(resid(interaction.model),
 
 qqline(resid(interaction.model))
 
-plot(fitted(reg.model),resid(reg.model),
-     xlab = "Fitted",
-     ylab = "Residuals")
 plot(fitted(interaction.model),
      resid(interaction.model),
      xlab = "Fitted values",
      ylab = "Residuals")
 
-abline(h = 0, col = "red", lty = 2)
-qqnorm(resid(interaction.model))
-qqline(resid(interaction.model))
 
 plot(fitted(interaction.model),resid(interaction.model))
 
-#assumptions met
+#assumptions not rly met
+
+
+
+library(car)
+
+vif.int <- car::vif(interaction.model)
+
+vif.table <- vif.int %>%
+  as_tibble(rownames = "Term") %>%
+  mutate(Term = c("LoR", "TT", "LoR-TT")) %>%
+  rename("Adjusted GVIF" = "GVIF^(1/(2*Df))") %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3)))
+
+vif.table
+write_csv(vif.table, "C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R/VIF-int.csv")
+
+vif.reg <- car::vif(reg.model)
+vif.table.reg <- vif.reg %>%
+  as_tibble(rownames = "Term") %>%
+  mutate(Term = c("LoR", "TT")) %>%
+  rename("Adjusted GVIF" = "GVIF^(1/(2*Df))") %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3)))
+
+vif.table.reg
+vif.reg
+write_csv(vif.table.reg, "C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R/VIF-reg.csv")
 
 #Provide a conclusion that addresses the main research question: How does articulation rate vary
 #depending on length of residence and task?
 
 
-
-
+citation()
+citation("car")
+citation("tidyverse")
+citation("ggplot2")

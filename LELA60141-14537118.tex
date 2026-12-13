@@ -2,6 +2,7 @@
 
 \usepackage{fontspec}
 \usepackage{graphicx}
+\usepackage{listings}
 \graphicspath{ {C:/Users/Batyrkhan/OneDrive/Рабочий стол/Masters/R} }
 \usepackage{float}
 \usepackage{caption}
@@ -9,6 +10,14 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath}
 \usepackage{pgfplotstable}
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{R-report.bib}
+\lstset{
+	breaklines=true,
+	breakatwhitespace=false,
+	columns=fullflexible,
+	keepspaces=true,
+}
 % recommended:
 %\usepackage{booktabs}
 %\usepackage{array}
@@ -28,7 +37,7 @@
 
 
 \section {Demographics} 
- This research paper reports on an analysis of the l2rate.Rda dataset. The dataset includes articulation rates (AR) of L2 speakers of English, the Type of Task they performed (TT), Length of Residence in the UK (LoR), their sex and age. This report will focus on how articulation rates of speakers were affected by the LoR and TT. The TT were reading (READ), picture description (PIC) and conversation (CONV). Mean age of participants was 38 and length of residence was 10.1 years as shown in {Table 1}. There were 48 speakers, 19 (39.6\%) of whom were female and 29 (60.4\%) were male.   
+ This research paper reports on an analysis of the l2rate.Rda dataset. The dataset includes articulation rates (AR) of L2 speakers of English, the Type of Task they performed (TT), Length of Residence in the UK (LoR), their sex and age. This report will focus on how articulation rates of speakers were affected by the LoR and TT. The TT were reading (READ), picture description (PIC) and conversation (CONV). Mean age of participants was 38 and length of residence was 10.1 years as shown in {Table 1}. There were 48 speakers, 19 (39.6\%) of whom were female and 29 (60.4\%) were male. All statistical analyses were conducted using R \parencite{R}, with data manipulation and visualisation performed using the tidyverse  \parencite{tidyverse} and ggplot2 \parencite{ggplot2} packages.   
  \begin{table}[htbp]
  	
  	\vspace{0.1cm}
@@ -100,7 +109,7 @@
  
   \begin{table}[H]
  	
- 	\vspace{0.1cm}
+ 	
  	\renewcommand{\arraystretch}{1.5}
  	\setlength{\tabcolsep}{20pt}
  	\pgfplotstabletypeset[col sep=comma, string type, every head row/.style={
@@ -118,7 +127,10 @@
  
  \section{Regression Model with Interaction}
  An interaction between the predictors was added to examine if the effect of LoR on AR differs across tasks. The previous model assumed that the effect of LoR was identical across all three tasks. The interaction model allows each task to have a different slope allowing to test for different effects. 
- \newline As shown in Table 4, the intercept and coefficients of the interaction model are different from the non-interaction. The baseline AR is 3.560 syllables per second for PIC at zero years of residence. For PIC, each additional year of residence is associated with an increase in AR of 0.069. At zero years of residence, READ has a significantly higher (0.902) predicted AR than PIC. Articulation rate difference is not significant between picture description and conversation when the length of residence is 0. Also, the interaction between Length of residence and conversation compared to picture description is not statistically significant (p = 0.130). However, the interaction between Length of Residence and reading task is weaker (-0.034) than the reference picture description task and is statistically significant (p = 0.002).
+ \newline As shown in Table 4, the baseline AR is 3.560 syllables per second for PIC at zero years of residence. At zero years of residence, READ has a significantly higher predicted AR than PIC (0.902), whereas the difference between CONV and PIC is not statistically significant (p = 0.102).
+ 
+ For PIC, each additional year of residence is associated with an increase in AR of 0.069. The interaction between LoR and READ is statistically significant (p = 0.002). The coefficient of −0.034 represents the adjustment to the slope of LoR, giving READ a shallower slope of 0.035. Although CONV exhibits a steeper slope (0.085) than PIC, the difference between these slopes is not statistically significant (p = 0.130). These results are consistent with the patterns observed in Figure 1.
+ 
  
    \begin{table}[H]
  	
@@ -136,14 +148,14 @@
  	\caption{Summary of the linear regression model with interaction between the predictors predicting articulation rate from length of residence and task type. The reference category is PIC.}
  	\label{tab:interaction}
  \end{table}
-  Although there are some statistically insignificant differences, the overall model explains 69.3\% of the variance in AR which is 7.8\% higher than the model without interaction. To compare the models Analysis of Variance Table (ANOVA) was performed. The inclusion of interaction significantly improved model fit (F = 11.303, p < 0.001). Hence, the interaction model was retained. 
+  Although there are some statistically insignificant differences, the overall model explains 69.3\% of the variance in AR which is 5 percentage points higher than the model without interaction. To compare the models Analysis of Variance Table (ANOVA) was performed. The inclusion of interaction significantly improved model fit (F = 11.303, p < 0.001). Hence, the interaction model was retained. 
  
  \section{Evaluation}
- 
+ A normal Q-Q plot was used to assess whether the residuals were approximately normally distributed. Most points follow the reference line in the central part of the distribution. However, both tails deviate from the line, suggesting heavier tails than expected under normality. The residuals aren't completely normally distributed. Thus, the normality assumption is partially violated. 
  
   \begin{figure}[H]
  	\centering
- 	\includegraphics[height=9.5cm,
+ 	\includegraphics[height=7.5cm,
  	keepaspectratio]
  	{QQplot}
  	
@@ -157,6 +169,7 @@
  	\label{fig:QQPlot}
  \end{figure}
  
+ A residuals-versus-fitted plot was used to assess the linearity and homoscedasticity assumptions of the regression model. There is no obvious strong curvature, but the residuals appear more dispersed at lower and intermediate fitted values. Their spread decreases towards higher fitted values, suggesting potential heteroscedasticity.  
  
  \begin{figure}[H]
  	\centering
@@ -174,5 +187,55 @@
  	\label{fig:Residuals Over Fitted}
  \end{figure}
  
+ \vspace{0cm}
+ Finally, Generalised Variance Inflation Factors (GVIF) were calculated to examine multicollinearity using "vif()" function in "car" package \parencite{Fox}. The adjusted values of 1.732–2.276 indicate some collinearity, partly because of the construction of the interaction term. They were not expected to be collinear because of the nature of the predictors.
  
+ \begin{table}[H]
+ 	\renewcommand{\arraystretch}{1.5}
+ 	\setlength{\tabcolsep}{10pt}
+ 	\pgfplotstabletypeset[col sep=comma, string type, every head row/.style={
+ 		before row=\toprule,
+ 		after row=\midrule
+ 	},
+ 	every last row/.style={
+ 		after row =\bottomrule
+ 	}]{"VIF-int.csv"}
+ 	\caption{Generalised variance inflation factors (GVIF)
+ 		for the predictors in the interaction model.}
+ 	\label{tab:vif}
+ \end{table}
+ 
+ To better illustrate that the predictors are not collinear, it is better to check the model without interaction. The GVIF values are 1 which suggests no collinearity between the predictors.
+ \begin{table}[H]
+ 	\renewcommand{\arraystretch}{1.5}
+ 	\setlength{\tabcolsep}{10pt}
+ 	\pgfplotstabletypeset[col sep=comma, string type, every head row/.style={
+ 		before row=\toprule,
+ 		after row=\midrule
+ 	},
+ 	every last row/.style={
+ 		after row =\bottomrule
+ 	}]{"VIF-reg.csv"}
+ 	\caption{Generalised variance inflation factors (GVIF)
+ 		for the predictors in the non-interaction model.}
+ 	\label{tab:bettervif}
+ \end{table}
+ 
+ Another assumption of independence may be potentially violated as each of the 48 speakers contributed three observations corresponding to the three tasks. Observations from the same speaker may be correlated due to individual differences in AR. These limitations suggest that the statistical significance of the model coefficients should be interpreted with caution.
+ 
+ 
+ \section{Conclusion}
+ This study examined how articulation rate varies depending on length of residence in the UK and task type among adult L2 speakers of English. The linear regression model with interaction revealed a positive association between LoR and AR across all three tasks. However, the strength of this association differed across tasks. The predicted increase in AR per additional year of residence was 0.069 syllables per second for PIC, 0.085 for CONV and 0.035 for READ. The association was significantly weaker for READ than for PIC, whereas the difference between CONV and PIC was not statistically significant.
+ 
+ The interaction model explained 69.3\% of the observed variance in AR. However, potential violations of normality, homoscedasticity and independence assumptions suggest that the statistical significance of the results should be interpreted with caution. Furthermore, due to the cross-sectional nature of the data, the positive association between LoR and AR does not necessarily indicate individual improvement over time.
+ 
+ 
+ 
+ \printbibliography[heading=bibnumbered,title={References}]
+ 
+ 
+ \clearpage
+ \appendix
+ \section*{Appendix A. R Code}
+ \lstinputlisting{cou0rsework.R}
 \end {document}
