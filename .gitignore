@@ -1,4 +1,19 @@
-.Rproj.user
-.Rhistory
-.RData
-.Ruserdata
+*
+!*/
+!.gitignore
+!README.mdgit rm -r --cached .
+!l2rate.Rda
+!coursework.R
+!homosced.png
+!int-model-table.csv
+!LELA60141-14537118.pdf
+!linear model y=articrate, x = years.png
+!QQplot.png
+!regr-model-table.csv
+!task 4 model summary table.png
+!VIF-reg.csv
+!VIF-int.csv
+!y= years x=age.png
+!artic-table.csv
+!demographicdata.csv
+!bs
